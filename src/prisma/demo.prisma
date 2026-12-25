@@ -1,0 +1,6 @@
+
+
+model Demo {
+    id String @id @default(uuid())
+    name String
+}
