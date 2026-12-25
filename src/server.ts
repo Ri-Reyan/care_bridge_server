@@ -1,6 +1,5 @@
 import app from "./app";
 import { config } from "./config";
-import { env } from "./config/env";
 import { prisma } from "./infrastructure/db";
 import redis from "./infrastructure/redis";
 
@@ -11,22 +10,18 @@ let isShuttingDown = false;
 
 async function bootstrap() {
   try {
-    // 1. Connect PostgreSQL
     await prisma.$connect();
     console.log("🟢 PostgreSQL connected successfully");
 
-    // 2. Connect Redis
     if (!redis.isOpen) {
       await redis.connect();
     }
     console.log("🟢 Redis connected successfully");
 
-    // 3. Start HTTP server
     const server = app.listen(PORT, HOST, () => {
       console.log(`🚀 Server running at http://${HOST}:${PORT}`);
     });
 
-    // 4. Graceful shutdown
     const shutdown = async (signal: string) => {
       if (isShuttingDown) return;
       isShuttingDown = true;
@@ -45,7 +40,6 @@ async function bootstrap() {
         }
       });
 
-      // Prevent hanging forever
       setTimeout(() => {
         console.error("⚠️ Graceful shutdown timed out");
         process.exit(1);

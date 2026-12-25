@@ -1,0 +1,45 @@
+enum UserRole {
+    PATIENT
+    DOCTOR
+    MANAGEMENT
+}
+
+enum SignupBy {
+    CREDENTIALS
+    GOOGLE
+}
+
+model Account {
+    id String @id @default(uuid())
+    user_id String @unique
+    user User @relation(fields: [user_id], references: [id])
+    email String
+    passwordHash String?
+    role UserRole @default(PATIENT)
+    signupBy SignupBy @default(CREDENTIALS)
+    isDeleted Boolean
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt()
+
+    @@map("accounts")
+}
+
+model User {
+    id String @id @default(uuid())
+    firstName String?
+    lastName String?
+    email String
+    passwordHash String?
+    role UserRole @default(PATIENT)
+    signupBy SignupBy @default(CREDENTIALS)
+    isDeleted Boolean
+    deletedById String?
+    deletedBy User? @relation("UserDeletion", fields: [deletedById], references: [id])
+    deletedUsers User[] @relation("UserDeletion")
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt()
+
+    account Account?
+
+    @@map("users")
+}
