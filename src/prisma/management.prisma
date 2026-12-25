@@ -1,0 +1,20 @@
+enum AccesLevel {
+    ADMIN
+    SUPER_ADMIN
+}
+
+model Management {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+
+  firstName       String
+  lastName        String
+  personalEmail   String
+  organizationEmail String @unique
+
+  accessLevel AccesLevel
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

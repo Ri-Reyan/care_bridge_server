@@ -9,7 +9,53 @@
 * 🟢 You can import this file directly.
 */
 
+export const DoctorApplicationStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type DoctorApplicationStatus = (typeof DoctorApplicationStatus)[keyof typeof DoctorApplicationStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const AccesLevel = {
+  ADMIN: 'ADMIN',
+  SUPER_ADMIN: 'SUPER_ADMIN'
+} as const
+
+export type AccesLevel = (typeof AccesLevel)[keyof typeof AccesLevel]
+
+
+export const UserRole = {
+  PATIENT: 'PATIENT',
+  DOCTOR: 'DOCTOR',
+  MANAGEMENT: 'MANAGEMENT'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const SignupBy = {
+  CREDENTIALS: 'CREDENTIALS',
+  GOOGLE: 'GOOGLE'
+} as const
+
+export type SignupBy = (typeof SignupBy)[keyof typeof SignupBy]
+
+
+export const Status = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  BLOCKED: 'BLOCKED'
+} as const
+
+export type Status = (typeof Status)[keyof typeof Status]
+
+
+export const Gender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  OTHER: 'OTHER'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]

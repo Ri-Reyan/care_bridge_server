@@ -1,0 +1,32 @@
+enum DoctorApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Doctor {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  firstName       String
+  lastName        String
+  phone           String?  @unique
+  dateOfBirth     DateTime?
+  gender          Gender?
+  address         String?
+
+  specialization  String
+  qualification   String
+  experience      Int
+  bio             String?
+  consultationFee Decimal  @db.Decimal(10, 2)
+
+  applicationStatus DoctorApplicationStatus @default(PENDING)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([applicationStatus])
+  @@index([specialization])
+}

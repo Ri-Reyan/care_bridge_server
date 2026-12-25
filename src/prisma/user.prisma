@@ -9,6 +9,18 @@ enum SignupBy {
     GOOGLE
 }
 
+enum Status {
+    PENDING
+    ACTIVE
+    BLOCKED
+}
+
+enum Gender {
+    MALE
+    FEMALE
+    OTHER
+}
+
 model Account {
     id String @id @default(uuid())
     user_id String @unique
@@ -17,6 +29,8 @@ model Account {
     passwordHash String?
     role UserRole @default(PATIENT)
     signupBy SignupBy @default(CREDENTIALS)
+    status Status @default(PENDING)
+    isEmailVerified     Boolean       @default(false)
     isDeleted Boolean
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt()
@@ -26,12 +40,12 @@ model Account {
 
 model User {
     id String @id @default(uuid())
-    firstName String?
-    lastName String?
     email String
     passwordHash String?
     role UserRole @default(PATIENT)
     signupBy SignupBy @default(CREDENTIALS)
+    status Status @default(PENDING)
+    gender Gender
     isDeleted Boolean
     deletedById String?
     deletedBy User? @relation("UserDeletion", fields: [deletedById], references: [id])
@@ -40,6 +54,9 @@ model User {
     updatedAt DateTime @updatedAt()
 
     account Account?
+    patient Patient?
+    doctor  Doctor?
+    management Management?
 
     @@map("users")
 }
